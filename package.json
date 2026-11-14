@@ -1,0 +1,40 @@
+{
+  "name": "@fangyeqing/botmux-plugin-weixin-bridge",
+  "version": "0.1.0",
+  "description": "Personal WeChat text bridge for Botmux with QR login, private state and Dashboard controls.",
+  "type": "module",
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "validate": "node ./scripts/validate.mjs",
+    "test": "npm run build && npm run validate && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  },
+  "files": [
+    "dist/"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "license": "MIT",
+  "keywords": [
+    "botmux-plugin"
+  ],
+  "botmux": {
+    "schemaVersion": 1,
+    "service": {
+      "mode": "manual"
+    },
+    "id": "weixin-bridge",
+    "displayName": "Weixin Bridge"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
