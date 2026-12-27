@@ -1,7 +1,7 @@
 {
   "name": "@fangyeqing/botmux-plugin-weixin-bridge",
   "version": "0.1.0",
-  "description": "Personal WeChat text bridge for Botmux with QR login, private state and Dashboard controls.",
+  "description": "Personal WeChat text and image bridge for Botmux with QR login, private state and Dashboard controls.",
   "type": "module",
   "scripts": {
     "build": "node ./scripts/build.mjs",

@@ -25,7 +25,7 @@ export default function WeixinDashboard({ api }) {
   const labels = { service_stopped: '服务未启动', logged_out: '未登录微信', login_expired: '登录已过期', awaiting_config: '等待选择 Bot', connecting: '正在连接', reconnecting: '正在重连', connected: '已连接' };
   return h('div', { style: { maxWidth: 900, margin: '0 auto', padding: 24 } },
     h('h2', null, '个人微信'), h('p', null, `状态：${labels[s.connection] ?? s.connection}`),
-    h('p', null, '使用微信扫码连接后，支持文字私聊。扫码用户自动获得访问权；其他用户需要加入下方访问名单。'),
+    h('p', null, '本机 Bot 可通过共享文件目录收发私聊图片（PNG、JPEG，每张最多 10 MiB）。远程连接仅支持文字。扫码用户自动获得访问权，其他用户需要加入下方访问名单。'),
     error && h('p', { role: 'alert', style: { color: '#d33' } }, error),
     h('div', null, button('启动服务', () => api.startService(), s.connection !== 'service_stopped'), button('重启服务', () => api.restartService()), button('停止服务', () => api.stopService())),
     h('section', { style: { borderTop: '1px solid #8884', marginTop: 16 } }, h('h3', null, '连接配置'),
