@@ -38,8 +38,12 @@ export async function createApp({ home, configPath, port = DEFAULT_PORT, weixin 
         if (action === 'discard') { bridge.discard(value.id); return { ok: true }; }
         if (action === 'logout') {
           await login.cancel(); await bridge.stop();
-          store.update(s => { Object.assign(s, initialState()); });
-          bridge.start(); return { ok: true };
+          try { bridge.clearPendingImages(); }
+          finally {
+            store.update(s => { Object.assign(s, initialState()); });
+            bridge.start();
+          }
+          return { ok: true };
         }
       });
       serial = task.catch(() => {});

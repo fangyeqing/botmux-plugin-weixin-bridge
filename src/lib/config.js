@@ -11,9 +11,10 @@ function dashboardPort() {
   return 7891;
 }
 export const DEFAULT_API_URL = `http://127.0.0.1:${dashboardPort()}`;
+export function isLocalApi(url) { return ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname); }
 export function validateApiUrl(value) {
   let u; try { u = new URL(value); } catch { throw new Error('invalid_api_url'); }
-  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(u.hostname);
+  const local = isLocalApi(u);
   if (!['https:', 'http:'].includes(u.protocol) || (!local && u.protocol !== 'https:') || u.username || u.password || u.search || u.hash || u.pathname !== '/') throw new Error('invalid_api_url');
   return u.origin;
 }

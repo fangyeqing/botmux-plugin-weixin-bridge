@@ -1,5 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { requestJson, RequestError, parseWireJson } from './http.js';
+import { downloadImage, uploadImage } from './cdn.js';
+const baseInfo = { channel_version: '2.4.10', bot_agent: 'BotmuxWeixinBridge/0.1.0' };
 export const WEIXIN_BASE = 'https://ilinkai.weixin.qq.com';
 export function validateWeixinBase(value) {
   let u; try { u = new URL(value); } catch { throw new RequestError('invalid_weixin_host', { retryable: false }); }
@@ -30,9 +32,16 @@ export class WeixinClient {
     return this.call(base, `ilink/bot/get_qrcode_status?${query}`, undefined, undefined, signal, 35000);
   }
   updates(account, cursor, signal, timeoutMs = 35000) {
-    return this.call(account.baseUrl, 'ilink/bot/getupdates', { get_updates_buf: cursor, base_info: { channel_version: '2.4.10', bot_agent: 'BotmuxWeixinBridge/0.1.0' } }, account.token, signal, timeoutMs);
+    return this.call(account.baseUrl, 'ilink/bot/getupdates', { get_updates_buf: cursor, base_info: baseInfo }, account.token, signal, timeoutMs);
+  }
+  downloadImage(image, signal) {
+    return downloadImage(this.fetchImpl, image, signal);
+  }
+  uploadImage(account, peerId, bytes, signal) {
+    const getUploadUrl = params => this.call(account.baseUrl, 'ilink/bot/getuploadurl', { ...params, base_info: baseInfo }, account.token, signal);
+    return uploadImage(this.fetchImpl, getUploadUrl, peerId, bytes, signal);
   }
   send(account, payload, signal) {
-    return this.call(account.baseUrl, 'ilink/bot/sendmessage', { msg: payload, base_info: { channel_version: '2.4.10', bot_agent: 'BotmuxWeixinBridge/0.1.0' } }, account.token, signal);
+    return this.call(account.baseUrl, 'ilink/bot/sendmessage', { msg: payload, base_info: baseInfo }, account.token, signal);
   }
 }
